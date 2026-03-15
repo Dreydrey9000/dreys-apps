@@ -1,0 +1,9 @@
+{
+  "query": "\nALTER TABLE `surprise_plans` ADD `personalityTypes` text;\nALTER TABLE `surprise_plans` ADD `eventUrl` text;\nALTER TABLE `surprise_plans` ADD `eventDescription` text;\nALTER TABLE `surprise_plans` ADD `varkStyle` varchar(16);\nALTER TABLE `surprise_plans` ADD `difficultyRating` varchar(16);\nALTER TABLE `surprise_plans` ADD `situationContext` text;\nALTER TABLE `surprise_plans` ADD `executionSteps` text;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 35hNrMubLjSM3hU.31496250860d --database XE5NXhjemSCpcUcDohyUbd --execute \nALTER TABLE `surprise_plans` ADD `personalityTypes` text;\nALTER TABLE `surprise_plans` ADD `eventUrl` text;\nALTER TABLE `surprise_plans` ADD `eventDescription` text;\nALTER TABLE `surprise_plans` ADD `varkStyle` varchar(16);\nALTER TABLE `surprise_plans` ADD `difficultyRating` varchar(16);\nALTER TABLE `surprise_plans` ADD `situationContext` text;\nALTER TABLE `surprise_plans` ADD `executionSteps` text;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1406
+}

@@ -20,13 +20,28 @@ export const surprisePlans = mysqlTable("surprise_plans", {
   userId: int("userId"),
   shareId: varchar("shareId", { length: 32 }).notNull().unique(),
   friendName: varchar("friendName", { length: 128 }).notNull(),
+  // v1: single personality type (kept for backward compat)
   personalityType: varchar("personalityType", { length: 64 }).notNull(),
+  // v2: multi-select personality types stored as JSON array string
+  personalityTypes: text("personalityTypes"),
   fakeDestination: varchar("fakeDestination", { length: 256 }).notNull(),
   realDestination: varchar("realDestination", { length: 256 }).notNull(),
+  // v1: preset event type id
   eventType: varchar("eventType", { length: 64 }).notNull(),
+  // v2: free-form event description or URL
+  eventUrl: text("eventUrl"),
+  eventDescription: text("eventDescription"),
+  // v2: VARK learning style
+  varkStyle: varchar("varkStyle", { length: 16 }),
+  // v2: difficulty rating
+  difficultyRating: varchar("difficultyRating", { length: 16 }),
+  // v2: situation context (what's already been said, constraints)
+  situationContext: text("situationContext"),
   coverStory: text("coverStory").notNull(),
   executionPlan: text("executionPlan").notNull(),
   revealScript: text("revealScript").notNull(),
+  // v2: structured JSON for visual diagram
+  executionSteps: text("executionSteps"),
   isPublic: boolean("isPublic").default(false).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });

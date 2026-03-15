@@ -63,8 +63,13 @@ vi.mock("./_core/llm", () => ({
         message: {
           content: JSON.stringify({
             coverStory: "You casually mention you're craving McDonald's and need to make a quick stop. Keep the energy low-key.",
-            executionPlan: "1. Text them 2 hours before\n2. Pick them up\n3. Drive toward the venue\n4. Reveal at the parking lot",
+            coverStoryShort: "Yo wanna grab McDonald's real quick? I gotta run an errand anyway",
             revealScript: "Pull into the parking lot. Say: 'Okay so... it's not McDonald's.' Watch their face.",
+            executionSteps: [
+              { id: "step-1", timing: "2 hours before", phase: "prep", action: "Text them", dialogue: "Yo wanna grab McDonald's?", checkpoint: "They say yes", icon: "📱" },
+              { id: "step-2", timing: "30 min before", phase: "depart", action: "Pick them up", dialogue: "Ready?", checkpoint: "They're in the car", icon: "🚗" },
+              { id: "step-3", timing: "At venue", phase: "reveal", action: "Reveal the surprise", dialogue: "Okay so... it's not McDonald's.", checkpoint: "They react", icon: "🎉" },
+            ],
           }),
         },
       },
@@ -109,7 +114,7 @@ describe("plan.generate", () => {
 
     const result = await caller.plan.generate({
       friendName: "Marcus",
-      personalityType: "introverted-gamer",
+      personalityTypes: ["introverted-gamer"],
       fakeDestination: "McDonald's",
       realDestination: "Subtronics concert",
       eventType: "rave",
@@ -119,7 +124,6 @@ describe("plan.generate", () => {
     expect(result?.shareId).toBeDefined();
     expect(result?.friendName).toBe("Marcus");
     expect(result?.coverStory).toBeTruthy();
-    expect(result?.executionPlan).toBeTruthy();
     expect(result?.revealScript).toBeTruthy();
   });
 });

@@ -19,3 +19,16 @@
 ## Tests
 - [x] Unit test: generatePlan router
 - [x] Unit test: savePlan router
+
+## v2 Upgrades
+- [x] Schema: add varkStyle, difficultyRating, eventUrl, situationContext columns to surprise_plans
+- [x] Backend: update AI prompt to use VARK, difficulty, event URL/context, situation elaboration
+- [x] Backend: event URL passed directly to AI prompt for context
+- [x] Form: VARK selector (Visual/Auditory/Reading/Kinesthetic)
+- [x] Form: multi-select personality types (not single select)
+- [x] Form: difficulty rating (Easy/Medium/Hard)
+- [x] Form: free-form event input — paste URL or describe in plain text (no preset lock-in)
+- [x] Form: "situation context" free text — elaborate on what's already been said
+- [x] Results: visual diagram/timeline view instead of markdown text walls
+- [x] Results: regenerate button
+- [ ] Push to GitHub: Dreydrey9000/dreys-apps
